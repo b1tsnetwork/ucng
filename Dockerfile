@@ -17,7 +17,7 @@ RUN sh scripts/drivers.sh $TAGS && \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
       go build -tags "$TAGS" -trimpath -ldflags="-s -w -X main.version=$VERSION -X main.sourceURL=$SOURCE_URL" -o /ucng .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates && \
     adduser -D -H ucng && mkdir /data && chown ucng /data
 USER ucng
